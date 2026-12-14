@@ -1632,27 +1632,9 @@ function almOpts(d,now,x){return ALM.map(function(o){return {o:o,a:(x-o+1440)%14
 function crKey(d,n){return "cru|"+d+"|"+n}
 function almInner(g){return g?"⏰<small>"+hm(cozuAl.min(g))+"</small>":"⏰"}
 function almLabel(g){return es()?(g?"Alarma puesta a las "+hm(cozuAl.min(g)):"Poner alarma"):(g?"Alarm set for "+hm(cozuAl.min(g)):"Set alarm")}
-function alm(d,now,c){if(!window.CozuApp)return calBtn(d,c);if(c[5]==="c")return "";var x=abm(c[3]);if(x===null||!almOpts(d,now,x).length)return "";
+function alm(d,now,c){if(!window.CozuApp||c[5]==="c")return "";var x=abm(c[3]);if(x===null||!almOpts(d,now,x).length)return "";
 var n=c[0].replace(/"/g,""),g=cozuAl.at(crKey(d,n));
 return '<button type="button" class="alm'+(g?" hasal":"")+'" data-x="'+x+'" data-d="'+d+'" data-n="'+n+'" aria-label="'+almLabel(g)+'">'+almInner(g)+'</button>'}
-// App web: no puede poner alarmas en el reloj; 📅 agrega un recordatorio al calendario del celular (hora de abordaje).
-function calBtn(d,c){if(c[5]==="c")return "";var x=abm(c[3]);if(x===null||cozuAl.ep(d,x)<=Date.now())return "";
-var n=c[0].replace(/"/g,""),t=(c[4]||pier(c[1])||"").replace(/"/g,"");
-return '<button type="button" class="alm alcal" data-x="'+x+'" data-d="'+d+'" data-n="'+n+'" data-t="'+t+'" data-z="'+c[3]+'" aria-label="'+(es()?"Recordatorio para volver al barco":"Reminder to get back to the ship")+'">📅</button>'}
-function calEv(b){var e=es(),x=+b.dataset.x,d=b.dataset.d,n=b.dataset.n,t=b.dataset.t,st=cozuAl.ep(d,x),zp=b.dataset.z;
-var dep=hm(+zp.slice(0,2)*60+ +zp.slice(2));
-return {st:st,en:st+30*6e4,ti:(e?"🚢 Todos a bordo: ":"🚢 All aboard: ")+n,
-lo:t?(t+", Cozumel"):"Cozumel",
-tx:(e?"Hora de abordaje (todos a bordo): ":"All-aboard time: ")+hm(x)+". "+(e?"Zarpa: ":"Sails: ")+dep+". "+(t?(e?"Terminal: ":"Pier: ")+t+". ":"")+(e?"Llega al muelle 20–30 min antes y confirma la hora en tu barco. — CozuMellow":"Get to the pier 20–30 min early and confirm the time on your ship. — CozuMellow")}}
-function calZ(ms){return new Date(ms).toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"")}
-function calGoogle(v){window.open("https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(v.ti)+"&dates="+calZ(v.st)+"/"+calZ(v.en)+"&details="+encodeURIComponent(v.tx)+"&location="+encodeURIComponent(v.lo),"_blank","noopener")}
-function calIcs(v){var esc=function(x){return x.replace(/[\\;,]/g,function(c){return "\\"+c}).replace(/\n/g,"\\n")};
-var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//CozuMellow//Cozumel Like a Local//ES","BEGIN:VEVENT","UID:"+v.st+"-"+Math.random().toString(36).slice(2)+"@cozumellow","DTSTAMP:"+calZ(Date.now()),"DTSTART:"+calZ(v.st),"DTEND:"+calZ(v.en),"SUMMARY:"+esc(v.ti),"LOCATION:"+esc(v.lo),"DESCRIPTION:"+esc(v.tx),
-"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+esc(v.ti),"TRIGGER:-PT30M","END:VALARM","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+esc(v.ti),"TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
-var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-if(ios){location.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics);return}
-var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="barco-cozumel.ics";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)}
-var calCur=null;
 // Refresh the ⏰ marks in the list (after setting/removing an alarm, or when coming back to the app).
 function crMarks(){[].forEach.call(document.querySelectorAll("#crls .alm"),function(b){var g=cozuAl.at(crKey(b.dataset.d,b.dataset.n));b.classList.toggle("hasal",!!g);b.innerHTML=almInner(g);b.setAttribute("aria-label",almLabel(g))})}
 addEventListener("cozu-alarmas",crMarks);
@@ -1666,15 +1648,6 @@ alc.addEventListener("click",function(ev){if(ev.target===alc){alcClose();return}
 var q=ev.target.closest&&ev.target.closest(".alq");if(q){cozuAl.del(q.dataset.key);alcClose();return}
 var b=ev.target.closest&&ev.target.closest(".alo");if(!b)return;
 cozuAl.add(b.dataset.key,+b.dataset.at,b.dataset.ti,b.dataset.tx,+b.dataset.a);alcClose()});
-document.getElementById("crls").addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".alcal");if(!b||window.CozuApp)return;
-var e=es(),v=calEv(b);calCur=v;
-document.getElementById("alct").textContent=(e?"📅 Recordatorio · ":"📅 Reminder · ")+b.dataset.n;
-document.getElementById("alco").innerHTML='<p class="alp">'+(e?"Todos a bordo a las ":"All aboard at ")+"<b>"+hm(+b.dataset.x)+"</b>"+(b.dataset.t?" · "+b.dataset.t:"")+". "+(e?"Agrégalo a tu calendario: te avisa 30 min antes y a la hora, aunque la app esté cerrada.":"Add it to your calendar: it reminds you 30 min before and on time, even with the app closed.")+'</p>'+
-'<button type="button" class="alo alcg"><b style="min-width:0">📅</b><span>Google Calendar'+(e?" (Android)":" (Android)")+'</span></button>'+
-'<button type="button" class="alo alci"><b style="min-width:0">🍎</b><span>'+(e?"Calendario del iPhone / otro calendario":"iPhone Calendar / other calendar")+'</span></button>'+
-'<p class="alp" style="font-size:12px;opacity:.7;margin-top:4px">'+(e?"En Google Calendar el aviso depende de tu configuración (normalmente 30 min antes). Confirma la hora en tu barco.":"In Google Calendar the alert follows your settings (usually 30 min before). Confirm the time on your ship.")+'</p>';
-alc.classList.add("on")});
-alc.addEventListener("click",function(ev){if(!calCur)return;var g=ev.target.closest&&ev.target.closest(".alcg"),i=ev.target.closest&&ev.target.closest(".alci");if(!g&&!i)return;var v=calCur;calCur=null;alcClose();if(g)calGoogle(v);else calIcs(v)});
 document.getElementById("crls").addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".alm");if(!b||!window.CozuApp)return;
 var x=+b.dataset.x,e=es(),n=b.dataset.n,d=b.dataset.d,ab=hm(x),q=almOpts(d,cp(),x),key=crKey(d,n),g=cozuAl.at(key);
 var ti=e?"🚢 ¡No pierdas tu barco!":"🚢 Don't miss your ship!",tx=n+(e?" · a bordo ":" · all aboard ")+ab;
@@ -1693,7 +1666,7 @@ function render(){var e=es(),d=K[idx],now=cp(),L=D[d]||[];
 document.getElementById("crt").textContent="🚢 Cruise Ships Tool";
 var dt=new Date(d+"T12:00:00Z");document.getElementById("crd").textContent=dt.toLocaleDateString(e?"es-MX":"en-US",{weekday:"short",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})+(d===now.d?(e?" · HOY":" · TODAY"):"");
 document.getElementById("crp").disabled=idx<=0;document.getElementById("crn").disabled=idx>=K.length-1;
-var h0="<div style='font-size:12px;opacity:.75;padding:0 16px 6px'>"+L.filter(function(c){return c[5]!=="c"}).length+(e?" cruceros · horarios en hora local de Cozumel":" ships · times in Cozumel local time")+"<br><span style='color:#ffd84a'>"+(e?"A bordo: hora aprox. de abordaje (1 hora antes de zarpar). Confírmala en tu barco."+(window.CozuApp?" Toca ⏰ para poner una alarma.":" Toca 📅 para un recordatorio en tu calendario."):"All aboard: approx. boarding time (1 hour before sailing). Confirm it on your ship."+(window.CozuApp?" Tap ⏰ to set an alarm.":" Tap 📅 for a calendar reminder."))+"</span></div>";
+var h0="<div style='font-size:12px;opacity:.75;padding:0 16px 6px'>"+L.filter(function(c){return c[5]!=="c"}).length+(e?" cruceros · horarios en hora local de Cozumel":" ships · times in Cozumel local time")+"<br><span style='color:#ffd84a'>"+(e?"A bordo: hora aprox. de abordaje (1 hora antes de zarpar). Confírmala en tu barco."+(window.CozuApp?" Toca ⏰ para poner una alarma.":""):"All aboard: approx. boarding time (1 hour before sailing). Confirm it on your ship."+(window.CozuApp?" Tap ⏰ to set an alarm.":""))+"</span></div>";
 document.getElementById("crinf").innerHTML=h0+upd(e);var h="";
 var off=false;L.forEach(function(c){var a=mins(c[2]),b=mins(c[3]),st="";if(c[4])off=true;if(c[5]==="c"){st='<span class="s cx">'+(e?"Cancelado":"Cancelled")+'</span>'}else if(d===now.d&&a!==null&&b!==null){st=now.m>=b?'<span class="s out">'+(e?"Ya zarpó":"Departed")+'</span>':now.m>=a?'<span class="s in">'+(e?"En puerto":"In port")+'</span>':'<span class="s nx">'+(e?"Por llegar":"Arriving")+'</span>'}
 h+='<div class="ccr"><div class="ch">'+st+'<b class="n">'+c[0]+'</b><span class="cln">'+c[1]+' · ⚓ '+(c[4]?c[4]:pier(c[1])?pier(c[1])+(e?" (habitual)":" (usual)"):(e?"Muelle por confirmar":"Pier to be confirmed"))+'</span></div><div class="cb"><div class="t"><i>'+(e?"Llega":"Arrives")+'</i>'+ft(c[2])+'</div><div class="t ab"><i>'+(e?"A bordo":"All aboard")+'</i>'+fab(c[3])+alm(d,now,c)+'</div><div class="t"><i>'+(e?"Sale":"Departs")+'</i>'+ft(c[3])+'</div></div></div>'});
