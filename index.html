@@ -47,7 +47,7 @@ function es(){return (document.documentElement.lang||"en").slice(0,2)==="es"}
 // "Ahora no": no vuelve a salir en 3 días.
 function no(){try{var t=+localStorage.getItem(NK);return t&&Date.now()-t<3*864e5}catch(x){return false}}
 function css(){if(document.getElementById("pwa-css"))return;var st=document.createElement("style");st.id="pwa-css";st.textContent=
-"#pwam{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,2,20,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:pwaf .25s ease-out}"+
+"#pwam{position:fixed;inset:0;touch-action:none;overscroll-behavior:contain;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,2,20,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:pwaf .25s ease-out}"+
 "#pwam .pc{position:relative;width:min(360px,100%);text-align:center;background:linear-gradient(180deg,#24125a 0%,#150b35 60%);border:2px solid #39ff88;border-radius:24px;padding:26px 22px 18px;box-shadow:0 0 34px rgba(57,255,136,.35),0 12px 40px rgba(0,0,0,.6);animation:pwai .35s cubic-bezier(.2,.9,.3,1.2);color:#f3eeff;font-family:system-ui,-apple-system,sans-serif}"+
 "#pwam .pi{display:block;width:92px;height:92px;margin:0 auto 14px;border-radius:22px;border:3px solid #39ff88;box-shadow:0 0 22px rgba(57,255,136,.5);animation:pwab 2.6s ease-in-out infinite}"+
 "#pwam .pt{margin:0;font:400 17px/1.3 'Press Start 2P',monospace;color:#39ff88;text-shadow:2px 2px 0 #c04bff}"+
@@ -58,7 +58,7 @@ function css(){if(document.getElementById("pwa-css"))return;var st=document.crea
 "#pwam .pios{margin:0 0 6px;padding:12px;border-radius:14px;background:rgba(45,226,230,.1);border:1.5px solid #2de2e6;font-size:15px;line-height:1.5}#pwam .pios b{color:#2de2e6}"+
 "@keyframes pwaf{from{opacity:0}}@keyframes pwai{from{transform:scale(.85) translateY(20px);opacity:0}}@keyframes pwab{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}"+
 "@media (prefers-reduced-motion:reduce){#pwam,#pwam .pc,#pwam .pi{animation:none}}";document.head.appendChild(st)}
-function cierra(guarda){if(guarda){try{localStorage.setItem(NK,String(Date.now()))}catch(x){}}if(box){box.remove();box=null}}
+function cierra(guarda){if(guarda){try{localStorage.setItem(NK,String(Date.now()))}catch(x){}}if(box){var o=box.__ov||["","",""];document.documentElement.style.overflow=o[0];document.body.style.overflow=o[1];document.body.style.touchAction=o[2];box.remove();box=null}}
 function muestra(){if(box||inst()||no()||(!ev&&!ios))return;
  // Espera a que no haya otra ventana abierta (novedades, etc.).
  if(window.COZU_NOV==="pending"||document.querySelector(".cmod.on")||document.getElementById("abm")&&document.getElementById("abm").classList.contains("on")){setTimeout(muestra,1500);return}
@@ -71,6 +71,9 @@ function muestra(){if(box||inst()||no()||(!ev&&!ios))return;
  '<button type="button" class="pn">'+(ev?(e?"Ahora no":"Not now"):(e?"Entendido":"Got it"))+'</button></div>';
  box.addEventListener("click",function(x){if(x.target===box||x.target.closest(".pn")){cierra(true);return}
   if(x.target.closest(".pb")){var p=ev;ev=null;cierra(false);if(p){p.prompt();p.userChoice&&p.userChoice.then(function(r){if(r&&r.outcome!=="accepted")try{localStorage.setItem(NK,String(Date.now()))}catch(y){}})}}});
+ // Mientras está abierta no se puede hacer scroll en la guía.
+ var de=document.documentElement,bd=document.body;box.__ov=[de.style.overflow,bd.style.overflow,bd.style.touchAction];de.style.overflow="hidden";bd.style.overflow="hidden";bd.style.touchAction="none";
+ box.addEventListener("touchmove",function(x){x.preventDefault()},{passive:false});box.addEventListener("wheel",function(x){x.preventDefault()},{passive:false});
  document.body.appendChild(box)}
 addEventListener("beforeinstallprompt",function(x){x.preventDefault();ev=x;setTimeout(muestra,3500)});
 if(ios)addEventListener("load",function(){setTimeout(muestra,4500)});
@@ -1672,7 +1675,7 @@ var mo=new MutationObserver(sync);
 ids.forEach(function(i){var e=document.getElementById(i);if(e)mo.observe(e,{attributes:true,attributeFilter:["hidden","class"]})});
 sync()})();
 </script>
-<script id="guia-novedades">window.GUIA_NOVEDADES={"v":8,"h":[{"v":2,"es":["Cruise Ships Tool muestra cuándo se actualizaron los horarios y avisa si pueden estar desactualizados."],"en":["Cruise Ships Tool now shows when schedules were last updated and warns if they may be out of date."]},{"v":3,"es":["Ferris: muestra cuándo se actualizaron los horarios y avisa si pueden estar desactualizados."],"en":["Ferries: now shows when schedules were last updated and warns if they may be out of date."]}],"l":"1.2.5"};</script>
+<script id="guia-novedades">window.GUIA_NOVEDADES={"v":9,"h":[{"v":2,"es":["Cruise Ships Tool muestra cuándo se actualizaron los horarios y avisa si pueden estar desactualizados."],"en":["Cruise Ships Tool now shows when schedules were last updated and warns if they may be out of date."]},{"v":3,"es":["Ferris: muestra cuándo se actualizaron los horarios y avisa si pueden estar desactualizados."],"en":["Ferries: now shows when schedules were last updated and warns if they may be out of date."]}],"l":"1.2.6"};</script>
 <!-- Novedades: al abrir una guía nueva, muestra qué cambió (datos en window.GUIA_NOVEDADES) -->
 <style>
 #nov{z-index:2147483000}
