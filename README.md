@@ -6,6 +6,8 @@ La guía **Cozumel Like a Local** como app instalable desde el navegador:
 - Android (Chrome): abre el link y toca **📲 Instalar app** (o menú ⋮ → *Instalar app*).
 - iPhone (Safari): Compartir → *Agregar a inicio*.
 
+<img src="qr-likealocal.png" alt="QR de la app" width="220">
+
 Funciona sin internet después de abrirla una vez y se actualiza sola cuando se publica una guía nueva.
 
 | Archivo | Para qué |
