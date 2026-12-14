@@ -72,7 +72,7 @@ function muestra(){if(box||inst()||no()||(!ev&&!ios))return;
  (ev?'<button type="button" class="pb">📲 '+(e?"Instalar app":"Install app")+'</button>':'<p class="pios">'+(e?"Toca <b>Compartir</b> <b>⬆︎</b> abajo y luego <b>“Agregar a inicio”</b>.":"Tap <b>Share</b> <b>⬆︎</b> below, then <b>“Add to Home Screen”</b>.")+'</p>')+
  '<button type="button" class="pf">⭐ '+(e?"Guardar en favoritos":"Save to bookmarks")+'</button>'+
  '<button type="button" class="pn">'+(ev?(e?"Ahora no":"Not now"):(e?"Entendido":"Got it"))+'</button></div>';
- box.addEventListener("click",function(x){if(x.target===box||x.target.closest(".pn")){cierra(true);return}
+ box.addEventListener("click",function(x){if(x.target.closest(".pn")){cierra(true);return} // tocar la parte oscura no la cierra: solo los botones
   if(x.target.closest(".pf")){favs();return}
   if(x.target.closest(".pb")){var p=ev;ev=null;cierra(false);if(p){p.prompt();p.userChoice&&p.userChoice.then(function(r){if(r&&r.outcome!=="accepted")try{localStorage.setItem(NK,String(Date.now()))}catch(y){}})}}});
  // Mientras está abierta no se puede hacer scroll en la guía.
@@ -1690,7 +1690,7 @@ var mo=new MutationObserver(sync);
 ids.forEach(function(i){var e=document.getElementById(i);if(e)mo.observe(e,{attributes:true,attributeFilter:["hidden","class"]})});
 sync()})();
 </script>
-<script id="guia-novedades">window.GUIA_NOVEDADES={"v":10,"h":[{"v":2,"es":["Cruise Ships Tool muestra cuándo se actualizaron los horarios y avisa si pueden estar desactualizados."],"en":["Cruise Ships Tool now shows when schedules were last updated and warns if they may be out of date."]},{"v":3,"es":["Ferris: muestra cuándo se actualizaron los horarios y avisa si pueden estar desactualizados."],"en":["Ferries: now shows when schedules were last updated and warns if they may be out of date."]}],"l":"1.2.7"};</script>
+<script id="guia-novedades">window.GUIA_NOVEDADES={"v":11,"h":[{"v":2,"es":["Cruise Ships Tool muestra cuándo se actualizaron los horarios y avisa si pueden estar desactualizados."],"en":["Cruise Ships Tool now shows when schedules were last updated and warns if they may be out of date."]},{"v":3,"es":["Ferris: muestra cuándo se actualizaron los horarios y avisa si pueden estar desactualizados."],"en":["Ferries: now shows when schedules were last updated and warns if they may be out of date."]}],"l":"1.2.8"};</script>
 <!-- Novedades: al abrir una guía nueva, muestra qué cambió (datos en window.GUIA_NOVEDADES) -->
 <style>
 #nov{z-index:2147483000}
