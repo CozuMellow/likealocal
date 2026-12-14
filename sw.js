@@ -3,8 +3,8 @@
 // si no hay red, usa la última copia guardada.
 // Las fotos HD y los datos de cruceros, ferris, sargazo y cambio (raw.githubusercontent.com)
 // también se guardan al verlos, para tenerlos sin señal.
-const CACHE = 'cozumellow-v1';
-const BASE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const CACHE = 'cozumellow-v2';
+const BASE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './cartel-qr.webp'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).catch(() => {}).then(() => self.skipWaiting()));
 });
