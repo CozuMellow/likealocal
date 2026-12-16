@@ -1,0 +1,7 @@
+#nov{z-index:2147483000}
+#novl{margin:0;padding:4px 20px 6px 36px;overflow:auto;line-height:1.45;font-size:15px;color:#f3eeff}
+#novl li{margin:7px 0}
+#novl li.novv{list-style:none;margin:12px 0 2px -16px;color:#2de2e6;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+#novl li.novv:first-child{margin-top:4px}
+.novf{padding:10px 16px 16px;display:flex;justify-content:flex-end}
+#novok{background:#2ee6e6;color:#120a2e;border:0;border-radius:999px;padding:10px 22px;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 0 12px rgba(46,230,230,.5)}

@@ -1,0 +1,13 @@
+html.lk,html.lk body{overflow:hidden!important;overscroll-behavior:none}#sv,#pv,#lb,.cmod,#sv>*,#pv>*,#lb>*,.cmod>*,#abm .abb,#atpop .apb,#mfb,#novl,#pvb,#svl,#tlg,#tpb,#tpb .fxlist,.cls{overscroll-behavior:contain}
+/* Aviso de la música: tarjeta flotante centrada, debajo de los botones de arriba */
+#musNote{top:50%;bottom:auto;width:min(420px,calc(100vw - 32px));display:block;padding:16px 18px 14px;border:1.5px solid var(--g);border-radius:18px;background:linear-gradient(180deg,#160c3a,#0b0620);box-shadow:0 12px 32px rgba(0,0,0,.6),0 0 18px rgba(57,255,136,.28);transform:translate(-50%,calc(-50% + 12px)) scale(.96);opacity:0;transition:opacity .3s,transform .3s,visibility 0s linear .3s}
+#musNote.show{transform:translate(-50%,-50%) scale(1);opacity:1;transition:opacity .35s,transform .35s cubic-bezier(.2,.9,.3,1.2),visibility 0s}
+#musNote .mh{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+#musNote .mh b{color:var(--g);font:800 16px/1.25 system-ui,sans-serif;margin:0}
+#musNote .mi{width:32px;height:32px;font-size:17px}
+#musNote .mt{margin:0;color:#e9e4ff;font:500 14px/1.5 system-ui,sans-serif}
+#musNote .ma{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:6px}
+#musNote .mno{margin:0;padding:8px 14px;border-radius:999px;font:700 13px system-ui,sans-serif;cursor:pointer}
+#musNote .mno{background:var(--g);border:1.5px solid var(--g);color:#120a2e;text-decoration:none;padding:7px 14px}
+#musNote .mb{left:18px;right:18px;width:auto;bottom:6px;height:2px;border-radius:2px;opacity:.7}
+@media (prefers-reduced-motion:reduce){#musNote,#musNote.show{transition:none}}

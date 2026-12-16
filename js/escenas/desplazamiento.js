@@ -1,0 +1,1 @@
+/* Rendimiento: marca mientras se hace scroll para pausar animaciones */(function(){var t=0;window.__czS=false;document.addEventListener("scroll",function(){window.__czS=true;clearTimeout(t);t=setTimeout(function(){window.__czS=false},200)},{passive:true,capture:true})})();
