@@ -8,7 +8,7 @@ async function run(fail) {
   const fetch=async req=>{
     if(!online) throw Error('offline');
     const url=req.url || req;
-    return new Response(url,{status:url===root+fail?404:200,headers:{'content-type':'text/html'}});
+    return new Response(url,{status:url===root+fail?404:200,headers:{'content-type':url.endsWith('.webp')?'image/webp':'text/html'}});
   };
   const cache={
     put:async(k,v)=>db.set(k,v),
@@ -32,7 +32,9 @@ async function run(fail) {
   await request(data+'?t=1');
   await request(data+'?t=2');
   assert.equal(db.size,fail?6:7);
+  await request(root+'fotos/001.webp');
   online=false;
+  assert.equal(await (await request(root+'fotos/001.webp')).text(),root+'fotos/001.webp');
   for (const path of ['','index.html','?x=1']) assert.equal(await (await request(root+path)).text(),root);
   assert.equal(await (await request(data+'?t=3')).text(),data+'?t=2');
   assert.equal(await request(root+'borrador/'),undefined);

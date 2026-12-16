@@ -24,6 +24,19 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   const path = url.origin + url.pathname;
   const home = path === root || path === local('index.html');
+  const thumbnail = path.startsWith(local('fotos/')) && /^\d{3}\.webp$/.test(path.slice(local('fotos/').length));
+  if (thumbnail) {
+    event.respondWith((async () => {
+      const images = await caches.open('guide-images-1:' + root).catch(() => null);
+      const hit = images && await images.match(path).catch(() => null);
+      if (hit) return hit;
+      const response = await fetch(request);
+      if (images && response.ok && !response.redirected && response.headers.get('content-type')?.startsWith('image/'))
+        await images.put(path, response.clone()).catch(() => {});
+      return response;
+    })());
+    return;
+  }
   const own = home || extras.some(name => local(name) === path);
   const raw = url.hostname === 'raw.githubusercontent.com' && url.protocol === 'https:';
   const photo = raw && url.pathname.startsWith('/CozuMellow/cozumel-guia-info/main/fotos/');
