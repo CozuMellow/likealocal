@@ -1,28 +1,51 @@
-// Service worker de CozuMellow: permite instalar la guía desde Chrome y abrirla sin internet.
-// Siempre intenta la red primero (así cada guía publicada llega de inmediato);
-// si no hay red, usa la última copia guardada.
-// Las fotos HD y los datos de cruceros, ferris, sargazo y cambio (raw.githubusercontent.com)
-// también se guardan al verlos, para tenerlos sin señal.
-const CACHE = 'cozumellow-v4';
-const BASE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './cartel-qr.webp'];
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).catch(() => {}).then(() => self.skipWaiting()));
-});
-self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('cozumellow-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
-});
-self.addEventListener('fetch', e => {
-  const r = e.request;
-  if (r.method !== 'GET') return;
-  const u = new URL(r.url);
-  const propio = u.origin === location.origin;
-  const datos = u.hostname === 'raw.githubusercontent.com' && u.pathname.startsWith('/CozuMellow/');
-  if (!propio && !datos) return; // mapas, fuentes, etc. van directo
-  // Archivos propios: siempre se pregunta al servidor si hay versión nueva (cache: 'no-cache'), sin esperar
-  // los 10 minutos que GitHub Pages deja guardada la página. Si no cambió, el servidor responde rápido sin reenviarla.
-  const pide = propio ? fetch(r.url, {cache: 'no-cache', credentials: 'same-origin'}) : fetch(r);
-  e.respondWith(pide.then(res => {
-    if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(r, cp)); }
-    return res;
-  }).catch(() => caches.match(r, {ignoreSearch: true}).then(m => m || (r.mode === 'navigate' ? caches.match('./index.html') : Response.error()))));
+// Una sola copia de la guía por instalación. El borrador usa otro ámbito.
+const root = self.registration.scope;
+const cacheName = 'likealocal-v5:' + root;
+const local = name => new URL(name, root).href;
+const extras = ['manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','cartel-qr.webp'];
+const dataPaths = new Set(['Cozumel-cruceros/main/cruceros.json','cozumel-ferris/main/ferris.json',
+  'cozumel-cambio/main/cambio.json','cozumel-sargazo/main/sargazo.json'].map(p => '/CozuMellow/' + p));
+
+self.addEventListener('install', event => event.waitUntil((async () => {
+  const cache = await caches.open(cacheName);
+  // Si falla el HTML, el navegador conserva la instalación anterior.
+  const page = await fetch(root, {cache:'no-cache'});
+  if (!page.ok || page.redirected || !page.headers.get('content-type')?.includes('text/html'))
+    throw Error('Guía no disponible');
+  await cache.put(root, page);
+  await Promise.allSettled(extras.map(name => cache.add(local(name))));
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET' || request.headers.has('range')) return;
+  const url = new URL(request.url);
+  const path = url.origin + url.pathname;
+  const home = path === root || path === local('index.html');
+  const own = home || extras.some(name => local(name) === path);
+  const raw = url.hostname === 'raw.githubusercontent.com' && url.protocol === 'https:';
+  const photo = raw && url.pathname.startsWith('/CozuMellow/cozumel-guia-info/main/fotos/');
+  if (!own && !(raw && dataPaths.has(url.pathname)) && !photo) return;
+  const key = home ? root : path;
+  const job = (async () => {
+    const cache = await caches.open(cacheName).catch(() => null);
+    const saved = async () => cache && cache.match(key).catch(() => null);
+    let response;
+    try {
+      response = await fetch(request, own ? {cache:'no-cache'} : {});
+    } catch (err) {
+      const copy = await saved();
+      if (copy) return {response:copy};
+      throw err;
+    }
+    if (response.status >= 500) return {response:await saved() || response};
+    if (!cache || response.redirected || (!response.ok && !(photo && response.type === 'opaque')))
+      return {response};
+    if (home && !response.headers.get('content-type')?.includes('text/html')) return {response};
+    return {response, write:cache.put(key,response.clone()).catch(() => {})};
+  })();
+  event.respondWith(job.then(result => result.response));
+  event.waitUntil(job.then(result => result.write, () => {}));
 });

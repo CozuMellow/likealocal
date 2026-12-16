@@ -1,19 +1,13 @@
-# Cozumel Like a Local · CozuMellow (app web)
+# Cozumel Like a Local · PWA
 
-La guía **Cozumel Like a Local** como app instalable desde el navegador:
-**https://cozumellow.github.io/likealocal/**
+Esta rama contiene la guía web independiente. Edita directamente `index.html` en develop. Conserva `main` para la publicación oficial. El publicador de Android puede sobrescribir el HTML y ya no forma parte de este flujo.
 
-- Android (Chrome): abre el link y toca **📲 Instalar app** (o menú ⋮ → *Instalar app*).
-- iPhone (Safari): Compartir → *Agregar a inicio*.
+## Ensayo local
 
-<img src="qr-likealocal.png" alt="QR de la app" width="220">
+Desde la raíz del repositorio, ejecuta `python3 -m http.server 8765 --bind 127.0.0.1` y abre http://127.0.0.1:8765/ en un perfil de prueba. Los enlaces de compartir y el cartel QR apuntan a la guía oficial. Las herramientas pueden hacer solicitudes externas.
 
-Funciona sin internet después de abrirla una vez y se actualiza sola cuando se publica una guía nueva.
+## Pruebas
 
-| Archivo | Para qué |
-|---|---|
-| `index.html` | La guía (no editar a mano: se publica desde el repositorio privado con `herramientas/publicar_guia.py`). |
-| `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png` | Nombre e ícono de la app. |
-| `sw.js` | Permite instalarla y abrirla sin internet (red primero; si no hay, la última copia guardada). |
+Con Node 18 o posterior ejecuta `node tests/offline.cjs`. Prueba la caché con y sin cartel QR, una descarga de HTML fallida, navegación sin señal, datos y aislamiento de rutas. Comprueba además en el teléfono la primera carga, el cambio de idioma y la reapertura sin red.
 
-Las alarmas ⏰ solo existen en la app de Android (APK); en la versión web ese botón no aparece.
+La guía solo guarda fotos HD y datos externos después de consultarlos. Las funciones de voz dependen del navegador. Las alarmas nativas pertenecen al proyecto anterior.
