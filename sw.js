@@ -2,7 +2,7 @@
 const root = self.registration.scope;
 const cacheName = 'likealocal-v5:' + root;
 const local = name => new URL(name, root).href;
-const extras = ['manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','cartel-qr.webp'];
+const extras = ['manifest.webmanifest','beta-192.png','beta-512.png','beta-180.png','cartel-qr.webp'];
 const dataPaths = new Set(['Cozumel-cruceros/main/cruceros.json','cozumel-ferris/main/ferris.json',
   'cozumel-cambio/main/cambio.json','cozumel-sargazo/main/sargazo.json'].map(p => '/CozuMellow/' + p));
 

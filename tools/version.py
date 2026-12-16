@@ -22,13 +22,23 @@ page, count = re.subn(r'window.VERSION_APP=Object.freeze\(\{[^}]+\}\);',
 if count != 1:
     raise ValueError('Falta la versión de la guía')
 manifest = json.loads((root/'manifest.webmanifest').read_text())
+worker = (root/'sw.js').read_text()
+icons = {'beta-192.png':'icon-192.png','beta-512.png':'icon-512.png','beta-180.png':'apple-touch-icon.png'}
 if not beta:
+    for src,target in icons.items():
+        page = page.replace(src,target)
+        worker = worker.replace(src,target)
+    for entry in manifest['icons']:
+        entry['src'] = icons[entry['src']]
+    page = page.replace('Instalar beta','Instalar app').replace('Install beta','Install app')
+    page = page.replace('COZUMEL LIKE A LOCAL · BETA','COZUMEL LIKE A LOCAL').replace('Cozumel Like a Local · Beta</title>', 'Cozumel Like a Local · CozuMellow</title>')
     page = page.replace('Guía CM Beta','CozuMellow Like a Local').replace('u.dt+" · Beta"','u.dt')
     manifest.update(name='CozuMellow Like a Local',short_name='CozuMellow Like a Local')
 dest.mkdir(parents=True)
 (dest/'index.html').write_text(page, encoding='utf-8')
 (dest/'manifest.webmanifest').write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
-for name in ['sw.js','apple-touch-icon.png','icon-192.png','icon-512.png','cartel-qr.webp']:
+(dest/'sw.js').write_text(worker)
+for name in ['cartel-qr.webp',*(icons.keys() if beta else icons.values())]:
     shutil.copyfile(root/name,dest/name)
 shutil.copytree(root/'fotos',dest/'fotos')
 print(label, args.compilacion)
