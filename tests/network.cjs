@@ -7,10 +7,20 @@ function section(a,b){
 }
 assert(!page.includes('open-meteo.com'));
 for(const es of [true,false]){
- const html=vm.runInNewContext(section('var AST=(function','/* ---------- Isla:')+';rWx()', {L:(a,b)=>es?a:b,Intl});
+ const events={},block={},navigator={onLine:true};
+ const ctx={L:(a,b)=>es?a:b,Intl,navigator,document:{getElementById:()=>block},
+  window:{addEventListener:(k,f)=>events[k]=f}};
+ vm.runInNewContext(section('var AST=(function','/* ---------- Isla:'),ctx);
+ const html=ctx.rWx(),link=es?'https://es.windfinder.com/forecast/cozumel':'https://www.windfinder.com/forecast/cozumel';
  assert(html.includes('wqsun')&&html.includes('wqmo'));
- assert(html.includes('https://www.windfinder.com/forecast/cozumel'));
+ assert(html.includes('href="'+link+'" target="_blank" rel="noopener noreferrer"'));
  assert(html.includes(es?'Amanecer':'Sunrise'));
+ navigator.onLine=false;events.offline();
+ assert(!block.innerHTML.includes('href='));
+ assert(block.innerHTML.includes(es?'Sin conexión':'Offline'));
+ assert(ctx.rWx().includes('wqsun')&&ctx.rWx().includes('wqmo'));
+ navigator.onLine=true;events.online();
+ assert(block.innerHTML.includes(link));
 }
 (async()=>{
  const day='2026-12-16',db=new Map(),navigator={onLine:false};

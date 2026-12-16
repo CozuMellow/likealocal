@@ -1835,7 +1835,7 @@ var mo=new MutationObserver(sync);
 ids.forEach(function(i){var e=document.getElementById(i);if(e)mo.observe(e,{attributes:true,attributeFilter:["hidden","class"]})});
 sync()})();
 </script>
-<script id="guia-novedades">window.VERSION_APP=Object.freeze({version:"Beta 1.0",compilacion:5,canal:"beta",fecha:"2026-12-16"});
+<script id="guia-novedades">window.VERSION_APP=Object.freeze({version:"Beta 1.0",compilacion:6,canal:"beta",fecha:"2026-12-16"});
 window.GUIA_NOVEDADES={v:VERSION_APP.compilacion,l:VERSION_APP.version,h:[]};</script>
 <!-- Novedades: al abrir una guía nueva, muestra qué cambió (datos en window.GUIA_NOVEDADES) -->
 <style>
@@ -1981,7 +1981,7 @@ var h='<dl><dt>'+(e?"Desarrollado por":"Developed by")+'</dt><dd>CozuMellow</dd>
 +'<div class="abcn"><a class="abbtn" href="https://wa.me/'+wa+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">WhatsApp</a>'
 +(ml?'<a class="abbtn" href="mailto:'+ml+'">'+(e?"Correo":"Email")+'</a>':"")+'</div>'
 +(function(){var L=window.COZU_AVISOS||[],n=L.filter(function(a){try{return localStorage.getItem(a.k)==="1"}catch(x){return false}}).length;return '<button type="button" class="abbtn abav" id="abav"'+(n?"":" disabled")+'><span>🔔</span>'+(n?(e?"Volver a mostrar los avisos":"Show tips again"):(e?"Todos los avisos están activos":"All tips are on"))+'</button>'})()
-+'<p class="abcr">'+(e?"Datos: ":"Data: ")+'<b>APIQROO</b> · <b>Windfinder ↗</b> · <b>'+(e?"Observatorio Ciudadano del Sargazo":"Citizen Sargassum Observatory")+'</b> · <b>Copernicus Sentinel-2</b><br>© '+new Date().getFullYear()+' CozuMellow · '+(e?"Hecho con 🌴 y ☕":"Made with 🌴 and ☕")+'</p>';
++'<p class="abcr">'+(e?"Datos: ":"Data: ")+'<b>APIQROO</b> · <b>'+(e?"Observatorio Ciudadano del Sargazo":"Citizen Sargassum Observatory")+'</b> · <b>Copernicus Sentinel-2</b><br>© '+new Date().getFullYear()+' CozuMellow · '+(e?"Hecho con 🌴 y ☕":"Made with 🌴 and ☕")+'</p>';
 document.getElementById("abb").innerHTML=h;/* Copia del recuadro "Comparte la app" del pie de página (el original se queda en su lugar). */var so=document.getElementById("shr"),ac=document.getElementById("abnp")||document.getElementById("abcf");if(so&&ac){var sc=so.cloneNode(true);sc.id="shr2";[].forEach.call(sc.querySelectorAll("[id]"),function(x){x.id+="2"});sc.innerHTML=sc.innerHTML.replace(/url\(#shg\)/g,"url(#shg2)");ac.after(sc)}if(ac){var lt=document.createElement("a");lt.className="abbtn ablt";lt.href="https://linktr.ee/CozuMellow";lt.target="_blank";lt.rel="noopener";lt.innerHTML="<span>✳</span>"+(e?"Más de CozuMellow · Linktree":"More from CozuMellow · Linktree");(document.getElementById("shr2")||ac).after(lt)}
 bindPhotos(e);
 var cf=document.getElementById("abcf");if(!BMC)cf.onclick=function(ev){ev.preventDefault()}
@@ -2348,9 +2348,19 @@ try{var LAT=20.42,LNG=-86.92,now=new Date(),cz=new Date(now.valueOf()-5*36e5),da
   mic=function(d){var c=d?"#39ff88":"#ffb31a";return '<svg viewBox="0 0 34 28" width="34" height="28" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5a7 7 0 1 0 7 10 6 6 0 0 1-7-10z" fill="#e6e9f2" stroke="none"/><path d="M1 24h22" stroke="#fff" stroke-width="2"/><path d="'+(d?'M29 22V7M24.5 11.5 29 7l4.5 4.5':'M29 6v15M24.5 16.5 29 21l4.5-4.5')+'" stroke="'+c+'" stroke-width="3"/></svg>'};
  h+='<div class="wqt full wqmo">'+moon+'<div><div class="wql">'+L(nm[0],nm[1])+' · '+Math.round(ff*100)+'%</div><div class="wqmt"><span>'+mic(1)+'<b>'+hm(mt.rise)+'</b><small>'+L("Sale","Rises")+'</small></span><span>'+mic(0)+'<b>'+hm(mt.set)+'</b><small>'+L("Se oculta","Sets")+'</small></span></div></div></div>'}catch(x){}
 h+="</div>";
-h+='<a class="jrb" href="https://www.windfinder.com/forecast/cozumel" target="_blank" rel="noopener noreferrer">'+L("Ver clima, viento y olas ↗","View weather, wind and waves ↗")+'</a>';
-h+='<p class="nt">'+L("Se abre Windfinder en otra pestaña. Requiere internet. El pronóstico corresponde al aeropuerto de Cozumel. Las condiciones varían según la playa.","Opens Windfinder in a new tab. Internet required. This forecast is for Cozumel airport. Conditions vary by beach.")+'</p>';
-return h}
+return h+'<div id="wxForecast" aria-live="polite">'+forecastLink()+'</div>'}
+function forecastLink(){
+ if(navigator.onLine===false)return '<p class="nt">'+L("Sin conexión. Cuando vuelvas a tener internet podrás consultar el pronóstico en Windfinder.","Offline. You can check the Windfinder forecast when you reconnect.")+'</p>';
+ var url=L("https://es.windfinder.com/forecast/cozumel","https://www.windfinder.com/forecast/cozumel");
+ return '<a class="jrb" href="'+url+'" target="_blank" rel="noopener noreferrer">'+L("Ver pronóstico en Windfinder ↗","View forecast on Windfinder ↗")+'</a>'+
+ '<p class="nt">'+L("Consulta opcional en otra pestaña. El pronóstico de viento, olas y tiempo corresponde al aeropuerto de Cozumel. Las condiciones varían según la playa.","Optional forecast in a new tab. Wind, waves and weather are forecast for Cozumel airport. Conditions vary by beach.")+'</p>'
+}
+function updateForecastLink(){
+ var block=document.getElementById("wxForecast");
+ if(block)block.innerHTML=forecastLink()
+}
+window.addEventListener("online",updateForecastLink);
+window.addEventListener("offline",updateForecastLink);
 
 /* ---------- Isla: contorno trazado de una imagen satelital (coordenadas en píxeles) ---------- */
 var ISL=[[70.0,357.5],[60.0,346.5],[54.0,345.5],[49.5,341.0],[51.5,339.0],[44.5,331.0],[43.5,327.0],[37.5,323.0],[33.5,310.0],[26.5,299.0],[27.5,292.0],[23.5,284.0],[23.5,266.0],[26.5,258.0],[25.5,249.0],[28.5,245.0],[30.5,238.0],[31.5,228.0],[35.5,223.0],[40.5,210.0],[43.5,207.0],[43.5,205.0],[55.5,193.0],[55.5,190.0],[59.5,183.0],[59.5,178.0],[64.5,174.0],[64.5,170.0],[74.5,158.0],[73.5,155.0],[78.5,150.0],[77.5,149.0],[85.5,138.0],[98.5,128.0],[98.5,119.0],[103.5,112.0],[103.5,106.0],[110.5,98.0],[111.5,93.0],[121.0,85.5],[128.0,85.5],[134.0,80.5],[138.0,86.5],[141.5,83.0],[138.5,80.0],[140.0,78.5],[151.0,76.5],[155.5,82.0],[155.5,89.0],[158.5,95.0],[168.0,102.5],[178.0,103.5],[182.0,99.5],[184.0,101.5],[189.0,101.5],[193.0,106.5],[197.0,102.5],[199.0,103.5],[204.0,100.5],[206.0,100.5],[209.0,103.5],[215.0,100.5],[216.0,101.5],[218.0,99.5],[229.0,102.5],[235.0,100.5],[239.0,95.5],[246.0,95.5],[250.0,92.5],[256.0,92.5],[260.0,87.5],[265.0,85.5],[272.0,77.5],[277.0,77.5],[282.5,71.0],[284.5,63.0],[289.0,59.5],[292.0,59.5],[303.0,47.5],[305.5,50.0],[305.5,54.0],[300.5,70.0],[295.5,77.0],[295.5,81.0],[291.5,89.0],[282.5,101.0],[282.5,103.0],[273.5,113.0],[269.5,129.0],[263.5,138.0],[262.5,142.0],[250.5,156.0],[243.5,166.0],[241.5,172.0],[233.0,179.5],[230.0,179.5],[227.5,182.0],[217.0,199.5],[207.0,201.5],[198.0,200.5],[195.5,203.0],[196.5,207.0],[189.5,222.0],[157.5,263.0],[144.5,290.0],[141.0,293.5],[136.0,291.5],[129.5,298.0],[111.5,324.0],[100.0,333.5],[96.0,333.5],[86.0,346.5],[78.0,348.5],[70.0,357.5]];
@@ -2667,7 +2677,7 @@ var TOOLS_BY={};TOOLS.forEach(function(t){TOOLS_BY[t.id]=t});
 /* Buscador: además de las fichas, busca en el texto de las herramientas y otras partes de la app. */
 (function(){function nz(x){return String(x||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
 function txt(h){var d=document.createElement("div");d.innerHTML=String(h).replace(/</g," <");d.querySelectorAll("script,style,svg").forEach(function(e){e.remove()});return (d.textContent||"").replace(/\s+/g," ").trim()}
-var KW={cru:"crucero cruceros cruise ship ships barco barcos muelle pier terminal punta langosta puerta maya ssa international all aboard abordaje",fer:"ferry ferris ferries barco playa del carmen muelle horarios tarifas boletos",wx:"clima tiempo weather lluvia rain viento wind olas waves mar sea temperatura norte nortes",sg:"sargazo sargassum algas playas beaches",map:"mapa map ubicacion location gps",tour:"jeep tours tour privado private",arm:"tour paradas stops whatsapp",fx:"dolar dolares dollar pesos euro euros cambio exchange moneda currency banco casa de cambio",triv:"trivia juego game preguntas questions arcade",sos:"emergencia emergency policia police bomberos fire ambulancia ambulance hospital cruz roja red cross 911 telefono phone"};
+var KW={cru:"crucero cruceros cruise ship ships barco barcos muelle pier terminal punta langosta puerta maya ssa international all aboard abordaje",fer:"ferry ferris ferries barco playa del carmen muelle horarios tarifas boletos",wx:"pronostico forecast windfinder mareas tides clima tiempo weather lluvia rain viento wind olas waves mar sea temperatura norte nortes",sg:"sargazo sargassum algas playas beaches",map:"mapa map ubicacion location gps",tour:"jeep tours tour privado private",arm:"tour paradas stops whatsapp",fx:"dolar dolares dollar pesos euro euros cambio exchange moneda currency banco casa de cambio",triv:"trivia juego game preguntas questions arcade",sos:"emergencia emergency policia police bomberos fire ambulancia ambulance hospital cruz roja red cross 911 telefono phone"};
 var cache={},cT=0;
 function idx(){var lg=document.documentElement.lang||"en";if(cache.lg===lg&&Date.now()-cT<60000)return cache.it;cT=Date.now();
 var it=TOOLS.filter(function(t){return !t.oculto}).map(function(t){var b="";if(t.render){try{b=txt(t.render())}catch(e){}}if(t.id==="cru"){try{b+=" "+txt((localStorage.getItem("cozu-cruceros")||"").replace(/[{}\[\]",:]/g," "))}catch(e){}}
