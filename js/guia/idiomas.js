@@ -1,7 +1,7 @@
 // === Set these two links when ready (buttons stay hidden while empty) ===
 var TRIVIA_URL="",MAP_URL="";
 // Optional guide’s note per entry: add as last two items [..., "EN note", "ES nota"]
-var IC_L='<img class="bi" alt="" src="img/idioma.webp">',IC_C='<img class="bi" alt="" src="img/contacto.webp">';
+var IC_L='<img class="bi" alt="" src="img/idioma.webp">',IC_C='<img class="bi" alt="" src="'+graficosCM.bmc+'">';
 var L=(function(){try{var g=localStorage.getItem("cozu-lang");if(g==="es"||g==="en")return g}catch(e){}try{var a=(navigator.languages&&navigator.languages[0])||navigator.language||"";return /^es\b/i.test(a)?"es":"en"}catch(e){return "en"}})(),CS=[],SGs={},SEEN={};
 try{SEEN=JSON.parse(localStorage.getItem("cozu-seen")||"{}")}catch(e){}
 var CATS={all:["All cards","Todas las fichas","✨","#f3eeff"],h:["History","Historia","📜","#c04bff"],p:["Places & sites","Lugares y sitios","📍","#8ab4ff"],g:["Food & ingredients","Comida e ingredientes","🍽️","#ff5c5c"],f:["Fauna","Fauna","🦎","#ff7ab8"],m:["Sea life","Vida marina","🐠","#2de2e6"],b:["Flora","Flora","🌴","#39ff88"],t:["Traditions","Tradiciones","🎭","#ffd84a"],y:["Myths & legends","Mitos y leyendas","🌙","#e6b3ff"],l:["Maya words","Palabras mayas","💬","#ff9a5a"],c:["Care for the island","Cuidar la isla","💚","#7dffcf"]};

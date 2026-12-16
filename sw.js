@@ -3,14 +3,26 @@ const root = self.registration.scope;
 // La caché de datos y fotos se conserva entre versiones del programa.
 const cacheName = 'likealocal-v5:' + root;
 const prefijo = 'guia-programa:' + root + ':';
-const version = '8';
-const programa = prefijo + version;
+const version = '9';
+const revisionGraficos = '595e1c1b2666f5b3';
+const programa = prefijo + version + ':' + revisionGraficos;
 const local = name => new URL(name, root).href;
 const extras = ['manifest.webmanifest','beta-192.png','beta-512.png','beta-180.png','cartel-qr.webp'];
 const dataPaths = new Set(['Cozumel-cruceros/main/cruceros.json','cozumel-ferris/main/ferris.json',
   'cozumel-cambio/main/cambio.json','cozumel-sargazo/main/sargazo.json'].map(p => '/CozuMellow/' + p));
 
 const archivos = new Set([
+  "js/datos/graficos.js",
+  "fotos/125.webp",
+  "fotos/153.webp",
+  "fotos/113.webp",
+  "fotos/108.webp",
+  "fotos/112.webp",
+  "fotos/152.webp",
+  "fotos/155.webp",
+  "fotos/115.webp",
+  "fotos/101.webp",
+  "fotos/114.webp",
   "css/escenas.css",
   "css/guia.css",
   "css/herramientas.css",

@@ -1,0 +1,65 @@
+{
+  "bf": {
+    "guia": "fotos/125.webp",
+    "tours": "img/bf.webp"
+  },
+  "bmc": {
+    "guia": "img/contacto.webp",
+    "tours": "img/bmc.webp"
+  },
+  "bp": {
+    "guia": "fotos/153.webp",
+    "tours": "img/bp.webp"
+  },
+  "ced": {
+    "guia": "fotos/113.webp",
+    "tours": "img/ced.webp"
+  },
+  "cm": {
+    "guia": "img/actividad-cm.webp",
+    "tours": "img/cm.webp"
+  },
+  "co": {
+    "guia": "img/actividad-co.webp",
+    "tours": "img/co.webp"
+  },
+  "ct": {
+    "guia": "fotos/108.webp",
+    "tours": "img/ct.webp"
+  },
+  "jd": {
+    "guia": "fotos/112.webp",
+    "tours": "img/jd.webp"
+  },
+  "mb": {
+    "guia": "fotos/152.webp",
+    "tours": "img/mb.webp",
+    "alias": [
+      "sn"
+    ]
+  },
+  "pm": {
+    "guia": "fotos/155.webp",
+    "tours": "img/pm.webp"
+  },
+  "ps": {
+    "guia": "fotos/115.webp",
+    "tours": "img/ps.webp"
+  },
+  "rb": {
+    "guia": "fotos/101.webp",
+    "tours": "img/rb.webp"
+  },
+  "sg": {
+    "guia": "fotos/114.webp",
+    "tours": "img/sg.webp"
+  },
+  "th": {
+    "guia": "img/actividad-th.webp",
+    "tours": "img/th.webp"
+  },
+  "tq": {
+    "guia": "img/actividad-tq.webp",
+    "tours": "img/tq.webp"
+  }
+}

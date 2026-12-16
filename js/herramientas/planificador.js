@@ -5,7 +5,7 @@ var ATS=[["ct","🛍️","Centro y artesanías","Downtown and crafts",45],["sg",
 // Foto de cada actividad, tomada de las fichas de la guía: id → [clave de PHOTOS, número de foto]. Sin foto, se usa el emoji.
 var ATF={pm:["Pueblo del Maíz",0],rb:["Rancho Buenavista",0],ps:["Punta Sur",0],jd:["Jade Cenote (Chempita)",0],sn:["Money Bar Beach Club",0],sg:["San Gervasio",0],bp:["Money Bar Beach Club",1],ct:["Benito Juárez Park",0]};
 // Fotos propias de Arma tu tour (no están en las fichas).
-var ATI={"th":"img/actividad-th.webp","cm":"img/actividad-cm.webp","co":"img/actividad-co.webp","tq":"img/actividad-tq.webp",};
+var ATI={"th":graficosCM.th,"cm":graficosCM.cm,"co":graficosCM.co,"tq":graficosCM.tq,};
 function atPh(id){if(ATI[id])return ATI[id];var f=ATF[id],a=f&&typeof PHOTOS!=="undefined"&&PHOTOS[f[0]];if(!a)return "";a=typeof a[0]==="string"?[a]:a;return (a[f[1]]||a[0])[0]}
 function atIc(x,cl){var u=atPh(x[0]);return u?'<span class="'+cl+' aph"><img src="'+u+'" alt="" loading="lazy" decoding="async"></span>':'<span class="'+cl+'">'+x[1]+"</span>"}
 // Ventana de cada actividad: descripción [es, en].

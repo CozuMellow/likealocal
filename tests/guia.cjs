@@ -41,6 +41,6 @@ function prueba(lang){
  console.log(lang,ctx.D.length,'fichas,',ctx.pruebaTools.length,'herramientas. Buscador y voz simulada correctos.');
 }
 for(const lang of ['es','en'])prueba(lang);
-const fotos=new Set(read('js/datos/fotografias.js').match(/fotos\/\d+\.webp/g));
+const fotos=new Set((read('js/datos/fotografias.js')+read('js/datos/graficos.js')).match(/fotos\/\d+\.webp/g));
 for (const f of fotos)assert(fs.existsSync(f),f);
 console.log(fotos.size,'miniaturas disponibles.');
