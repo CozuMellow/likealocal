@@ -12,7 +12,7 @@ assert(!html.includes('See the restaurant glossary'));
 for(const es of [true,false]){
   const nodes={};
   for(const id of ['atr','atw','atm']) nodes[id]={style:{},classList:{toggle(){}},removeAttribute(k){delete this[k]}};
-  const ctx={L:(a,b)=>es?a:b,$:k=>nodes[k],ls:()=>null};
+  const ctx={window:{guideShipsOn:()=>[]},L:(a,b)=>es?a:b,$:k=>nodes[k],ls:()=>null};
   vm.runInNewContext(part('var ATK=','// Foto de cada actividad')+part('var ATMAX=','function atPop(')+part('var ATV=','function atRedraw('),ctx);
   ctx.atSave(a=>Object.assign(a,{s:['ct'],p:'hot',ht:'A & B',no:'Café + té'}));
   ctx.atUpd();
