@@ -974,6 +974,7 @@ function body(t,q){
 }
 var QMAX=1e9;
 function draw(){
+  if(window.cozuReadStop)window.cozuReadStop();
   var i=L==="en"?0:1,u=UI[L],q=norm($("q").value),h="",n=0,tot=0,got=0,pc="",pg="",fr=[];
   $("sub").textContent=i?"Playas, sabores e historias de la isla":"Beaches, food and stories from the island";
   $("homeActions").setAttribute("aria-label",i?"Accesos principales":"Main navigation");
@@ -1015,7 +1016,7 @@ function draw(){
     n++;if(q)fr.push(j);
     if(cat!==pc){pc=cat;pg="";h+='<div class="sep" data-k="'+cat+'" style="--c:'+col+'"><span>'+CATS[cat][2]+" "+CATS[cat][i]+"</span></div>"}
     {var fgk=FGROUP[d[2]];if(fgk&&fgk!==pg){pg=fgk;if(!(SGs[cat]&&SGs[cat].length===1))h+='<div class="grp" data-g="'+fgk+'" style="--c:'+col+'"><span>'+FGN[fgk][0]+" "+FGN[fgk][1+i]+"</span></div>"}}
-    h+='<div id="c'+j+'" class="card'+(on?" seen":"")+'" style="--c:'+col+'">'+(window.cozuReadOk&&cozuReadOk(i?"es":"en")?'<button type="button" class="rd" data-rd="'+j+'" aria-label="'+(i?"Leer esta ficha en voz alta":"Read this card aloud")+'" title="'+(i?"Leer esta ficha en voz alta":"Read this card aloud")+'">'+RDI+'</button>':"")+'<div class="body"><span class="tag">'+CATS[cat][2]+" "+CATS[cat][i]+"</span><h2>"+hl(T(d,i),q)+"</h2>"+(d[0]==="l"&&/Se dice: /.test(d[4])&&window.cozuSayOk&&cozuSayOk()?'<button type="button" class="say" data-say="'+j+'">🔊 '+(i?"Escuchar pronunciación":"Hear it")+'</button>':"")+(DATES[d[2]]?'<span class="when">('+DATES[d[2]][i]+")</span>":"")+(d[5]===2?'<span class="star inv">⚠️ '+u.inv+"</span>":d[5]?'<span class="star">⭐ '+u.star+"</span>":"")+(STATUS[d[2]]?'<span class="st '+STATUS[d[2]][0]+'">🛡️ '+STATUS[d[2]][1+i]+"</span>":"")+body(d[3+i],q)+(PHOTOS[d[2]]?(function(a){return a.length>1?'<div class="figs'+(a.length>3?" grid"+(a.length===4?" g4":""):a.length>2?" three":"")+'">'+a.join("")+'</div>':a.join("")})((typeof PHOTOS[d[2]][0]==="string"?[PHOTOS[d[2]]]:PHOTOS[d[2]]).map(function(ph,j){return '<figure class="fig"><span class="ph"><img class="photo" loading="lazy" decoding="async" src="'+ph[0]+'"'+hdA(d[2],j)+' alt="'+ph[1+i]+'"></span><figcaption>'+ph[1+i]+'</figcaption></figure>'})):"")+(d[2]==="Cuzamil · Kùutsmil"?'<figure class="fig"><span class="ph"><img class="flag" loading="lazy" decoding="async" src="'+FLAG+'"'+hdA("FLAG",0)+' alt="'+(i?"Escudo de Cozumel":"Cozumel coat of arms")+'"></span><figcaption>'+(i?"Escudo de Cozumel":"Coat of arms of Cozumel")+'</figcaption></figure>':"")+(VIDEOS[d[2]]?'<div class="vid"><a href="'+(i&&VIDEOS[d[2]][5]?VIDEOS[d[2]][5]:VIDEOS[d[2]][0])+'" target="_blank" rel="noopener"><span class="ic">'+(VICON[d[2]]||"")+'</span><span>'+(i&&VIDEOS[d[2]][6]?VIDEOS[d[2]][6]:VIDEOS[d[2]][1+i]).replace(/^\S+\s/,"")+'</span></a><small>'+(i&&VIDEOS[d[2]][7]?VIDEOS[d[2]][7]:VIDEOS[d[2]][3+i])+'</small></div>':"")+(d[2]===CT_T?ctHTML(i):"")+(INFO[d[2]]?'<ul class="nl info"><li><b>'+(i?"Horario":"Hours")+":</b> "+INFO[d[2]][i][0]+"</li><li><b>"+(i?"Entrada":"Admission")+":</b> "+admH(INFO[d[2]][i][1])+'</li></ul><p class="infon">'+(i?"Los precios y horarios pueden estar sujetos a cambios sin previo aviso. Si pagas en dólares, los precios pueden variar debido al tipo de cambio.":"Prices and hours may change without prior notice. If you pay in US dollars, prices may vary due to the exchange rate.")+"</p>":ASK[d[2]]?'<ul class="nl info"><li>'+(i?"Pregunta por información a tu guía local.":"Ask your local guide for information.")+"</li></ul>":"")+(d[6+i]?'<div class="guide"><b>'+u.guide+":</b> "+hl(d[6+i],q)+"</div>":"")+(function(sb){return INFO[d[2]]&&/\d/.test(INFO[d[2]][i][1])?'<div class="cbot">'+(sb||"<span></span>")+'<button type="button" class="fxb" data-fx="'+String(d[2]).replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'">💱 '+(i?"Convertir moneda":"Convert currency")+"</button></div>":sb})(can?'<button class="seenb" data-i="'+j+'">'+(on?"✓ ":"")+(u["s_"+cat]||u.seen)+"</button>":"")+"</div></div>";
+    h+='<div id="c'+j+'" class="card'+(on?" seen":"")+'" style="--c:'+col+'">'+'<div class="body"><div class="voiceRow"><span class="tag">'+CATS[cat][2]+" "+CATS[cat][i]+"</span>"+voiceButton(j,i)+"</div><h2>"+hl(T(d,i),q)+"</h2>"+(d[0]==="l"&&/Se dice: /.test(d[4])?'<button type="button" class="say" data-say="'+j+'">🔊 '+(i?"Escuchar pronunciación":"Hear it")+'</button>':"")+(DATES[d[2]]?'<span class="when">('+DATES[d[2]][i]+")</span>":"")+(d[5]===2?'<span class="star inv">⚠️ '+u.inv+"</span>":d[5]?'<span class="star">⭐ '+u.star+"</span>":"")+(STATUS[d[2]]?'<span class="st '+STATUS[d[2]][0]+'">🛡️ '+STATUS[d[2]][1+i]+"</span>":"")+body(d[3+i],q)+(PHOTOS[d[2]]?(function(a){return a.length>1?'<div class="figs'+(a.length>3?" grid"+(a.length===4?" g4":""):a.length>2?" three":"")+'">'+a.join("")+'</div>':a.join("")})((typeof PHOTOS[d[2]][0]==="string"?[PHOTOS[d[2]]]:PHOTOS[d[2]]).map(function(ph,j){return '<figure class="fig"><span class="ph"><img class="photo" loading="lazy" decoding="async" src="'+ph[0]+'"'+hdA(d[2],j)+' alt="'+ph[1+i]+'"></span><figcaption>'+ph[1+i]+'</figcaption></figure>'})):"")+(d[2]==="Cuzamil · Kùutsmil"?'<figure class="fig"><span class="ph"><img class="flag" loading="lazy" decoding="async" src="'+FLAG+'"'+hdA("FLAG",0)+' alt="'+(i?"Escudo de Cozumel":"Cozumel coat of arms")+'"></span><figcaption>'+(i?"Escudo de Cozumel":"Coat of arms of Cozumel")+'</figcaption></figure>':"")+(VIDEOS[d[2]]?'<div class="vid"><a href="'+(i&&VIDEOS[d[2]][5]?VIDEOS[d[2]][5]:VIDEOS[d[2]][0])+'" target="_blank" rel="noopener"><span class="ic">'+(VICON[d[2]]||"")+'</span><span>'+(i&&VIDEOS[d[2]][6]?VIDEOS[d[2]][6]:VIDEOS[d[2]][1+i]).replace(/^\S+\s/,"")+'</span></a><small>'+(i&&VIDEOS[d[2]][7]?VIDEOS[d[2]][7]:VIDEOS[d[2]][3+i])+'</small></div>':"")+(d[2]===CT_T?ctHTML(i):"")+(INFO[d[2]]?'<ul class="nl info"><li><b>'+(i?"Horario":"Hours")+":</b> "+INFO[d[2]][i][0]+"</li><li><b>"+(i?"Entrada":"Admission")+":</b> "+admH(INFO[d[2]][i][1])+'</li></ul><p class="infon">'+(i?"Los precios y horarios pueden estar sujetos a cambios sin previo aviso. Si pagas en dólares, los precios pueden variar debido al tipo de cambio.":"Prices and hours may change without prior notice. If you pay in US dollars, prices may vary due to the exchange rate.")+"</p>":ASK[d[2]]?'<ul class="nl info"><li>'+(i?"Pregunta por información a tu guía local.":"Ask your local guide for information.")+"</li></ul>":"")+(d[6+i]?'<div class="guide"><b>'+u.guide+":</b> "+hl(d[6+i],q)+"</div>":"")+(function(sb){return INFO[d[2]]&&/\d/.test(INFO[d[2]][i][1])?'<div class="cbot">'+(sb||"<span></span>")+'<button type="button" class="fxb" data-fx="'+String(d[2]).replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'">💱 '+(i?"Convertir moneda":"Convert currency")+"</button></div>":sb})(can?'<button class="seenb" data-i="'+j+'">'+(on?"✓ ":"")+(u["s_"+cat]||u.seen)+"</button>":"")+"</div></div>";
   });
   var ar=q&&window.cozuAppSearch?window.cozuAppSearch(q):[];
   if(ar.length){var ah='<div class="sep apsep" style="--c:#29e6e6"><span>🧭 '+(L==="en"?"In the app":"En la app")+'</span></div><div class="apres">';
@@ -1038,30 +1039,137 @@ function draw(){
 // ===== Exploration / adventure ambient music (made with Web Audio, starts only when the visitor taps the button) =====
 /* Leer la ficha en voz alta: botón arriba a la derecha de cada ficha */
 var RDI='<svg class="i1" viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10.6"/><path d="M12.9 1.5 9.3 7.9l1.9 1.3h1.7v2.1l1.6 1q.2 1.9-1.6 2.6.5 2.2 2.4 2.2h5.6"/><circle cx="15.6" cy="4.8" r=".8" fill="currentColor" stroke="none"/><path d="M7.1 11.4q.3 2.7 2.4 4.5M5.2 11.3q.3 4.4 3 6.6M3.4 10.9q.2 6 3.4 8.6"/></svg><svg class="i2" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg>';
-window.cozuReadOk=function(lang){return !!window.speechSynthesis&&typeof SpeechSynthesisUtterance!=="undefined"};
-var RDB=null;function rdOff(){if(RDB){RDB.classList.remove("on");RDB=null}}
-function cardText(card){var b=card.querySelector(".body");if(!b)return "";var out=[];
- [].forEach.call(b.querySelectorAll("h2,p,li,.when,.info div,.info span,dd,dt"),function(e){if(e.closest("figure,figcaption,.figs,button,.tag"))return;if(e.querySelector("p,li"))return;var t=e.textContent.replace(/\s+/g," ").trim();if(t&&out.indexOf(t)<0)out.push(/[.!?…:;]$/.test(t)?t:t+".")});
- return out.join(" ").replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,"").replace(/\s+/g," ").trim()}
-function readBrowser(txt,lang){var ss=window.speechSynthesis;if(!ss)return false;ss.cancel();var parts=txt.match(/[^.!?…]+[.!?…]*\s*/g)||[txt],vs=ss.getVoices(),re=lang==="en"?/^en[-_]US/i:/^es[-_]MX/i,re2=lang==="en"?/^en/i:/^es/i,v=vs.filter(function(x){return re.test(x.lang)})[0]||vs.filter(function(x){return re2.test(x.lang)})[0];
- parts.forEach(function(t,k){var u=new SpeechSynthesisUtterance(t);u.lang=lang==="en"?"en-US":"es-MX";if(v)u.voice=v;if(k===parts.length-1)u.onend=function(){cozuSayEnd()};u.onerror=function(ev){if(ev.error!=="interrupted"&&ev.error!=="canceled")cozuSayEnd()};ss.speak(u)});return true}
+function voiceButton(index,spanish){
+ const name=spanish?"Escuchar":"Listen";
+ return '<button type="button" class="rd" data-rd="'+index+'" aria-pressed="false" aria-label="'+(spanish?"Escuchar esta ficha":"Listen to this card")+'">'+RDI+'<span>'+name+'</span></button>';
+}
+function cardText(card){
+ const parts=[];
+ card.querySelectorAll(".body h2,.body p,.body li,.when,.guide,.body dt,.body dd").forEach(el=>{
+  if(el.closest("figure,figcaption,.figs,button,.tag,.voiceHelp")||el.querySelector("p,li"))return;
+  const t=el.textContent.replace(/\s+/g," ").trim();
+  if(t&&!parts.includes(t))parts.push(/[.!?…:;]$/.test(t)?t:t+".");
+ });
+ return parts.join(" ").replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,"").replace(/\s+/g," ").trim();
+}
+(function(){
+ let active=null,help=null;
+ function label(b,on){
+  const es=document.documentElement.lang.startsWith("es");
+  b.classList.toggle("on",on);
+  b.setAttribute("aria-pressed",String(on));
+  const text=on?(es?"Detener":"Stop"):(b.hasAttribute("data-say")?(es?"Escuchar pronunciación":"Hear it"):(es?"Escuchar":"Listen"));
+  if(b.hasAttribute("data-say"))b.textContent=(on?"■ ":"🔊 ")+text;
+  else b.querySelector("span").textContent=text;
+  b.setAttribute("aria-label",!on&&b.hasAttribute("data-rd")?(es?"Escuchar esta ficha":"Listen to this card"):text);
+ }
+ function hide(){if(help){help.remove();help=null}}
+ function explain(b,txt){
+  hide();
+  const es=document.documentElement.lang.startsWith("es");
+  const box=document.createElement("div");help=box;box.className="voiceHelp";
+  const msg=document.createElement("div");msg.setAttribute("role","status");
+  msg.textContent=es?"No se pudo iniciar la voz. Abre la guía en Chrome o Safari y revisa las voces del dispositivo.":"Speech could not start. Open this guide in Chrome or Safari and check your device voices.";
+  const copy=document.createElement("button"),close=document.createElement("button");
+  copy.type=close.type="button";copy.textContent=es?"Copiar texto":"Copy text";close.textContent=es?"Cerrar":"Close";
+  close.onclick=()=>{hide();b.focus({preventScroll:true})};
+  copy.onclick=async()=>{
+   try{await navigator.clipboard.writeText(txt);msg.textContent=es?"Texto copiado.":"Text copied."}
+   catch(e){
+    let area=box.querySelector("textarea");
+    if(!area){area=document.createElement("textarea");area.readOnly=true;area.value=txt;area.setAttribute("aria-label",es?"Texto de la ficha":"Card text");box.appendChild(area)}
+    area.focus();area.select();msg.textContent=es?"Mantén pulsado el texto para copiarlo.":"Touch and hold the text to copy it.";
+   }
+  };
+  box.append(msg,copy,close);
+  (b.closest(".voiceRow")||b).after(box);
+ }
+ function finish(job,cancel){
+  if(job!==active||!job)return;
+  active=null;clearTimeout(job.timer);
+  if(cancel)try{job.engine.cancel()}catch(e){}
+  label(job.button,false);if(window.cozuMusDuck)window.cozuMusDuck(false);
+ }
+ function stop(){finish(active,true);hide()}
+ window.cozuReadStop=stop;
+ function speak(b,txt,lang,word){
+  const wasPlaying=active&&active.button===b;
+  stop();if(wasPlaying)return;
+  const job={button:b};active=job;
+  function fail(){if(active!==job)return;finish(job,true);explain(b,txt)}
+  try{
+   const engine=job.engine=window.speechSynthesis;
+   if(!engine||typeof window.SpeechSynthesisUtterance!=="function"||!txt)return fail();
+   const tag=lang==="es"?"es-MX":"en-US";
+   const voices=(engine.getVoices?engine.getVoices():[]).filter(v=>v.lang.toLowerCase().split(/[-_]/)[0]===lang);
+   const score=v=>(v.localService?2:0)+(v.lang.replace("_","-").toLowerCase()===tag.toLowerCase()?1:0);
+   const voice=voices.sort((a,b)=>score(b)-score(a))[0];
+   const chunks=[];
+   let rest=txt.trim();
+   while(rest.length>155){
+    const head=rest.slice(0,155);
+    let pos=Math.max(head.lastIndexOf(". "),head.lastIndexOf("? "),head.lastIndexOf("! "));
+    if(pos<45)pos=head.lastIndexOf(" ");
+    pos=pos<1?155:pos+1;
+    chunks.push(rest.slice(0,pos).trim());rest=rest.slice(pos).trim();
+   }
+   if(rest)chunks.push(rest);
+   label(b,true);if(window.cozuMusDuck)window.cozuMusDuck(true);
+   function next(){
+    if(active!==job)return;
+    if(!chunks.length)return finish(job,false);
+    try{
+     const u=job.utterance=new SpeechSynthesisUtterance(chunks.shift());
+     u.lang=voice?voice.lang:tag;if(voice)u.voice=voice;
+     u.rate=word ? 0.8 : 1;
+     job.timer=setTimeout(fail,9000);
+     u.onstart=()=>{if(active!==job||job.utterance!==u)return;clearTimeout(job.timer);job.timer=setTimeout(fail,45000)};
+     u.onend=()=>{if(active!==job||job.utterance!==u)return;clearTimeout(job.timer);next()};
+     u.onerror=()=>{if(job.utterance===u)fail()};
+     if(engine.paused)engine.resume();
+     engine.speak(u);
+    }catch(e){fail()}
+   }
+   next();
+  }catch(e){fail()}
+ }
+ document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("[data-rd],[data-say]");
+  if(!b)return;
+  e.stopPropagation();
+  if(b.hasAttribute("data-say")){
+   const d=D[+b.dataset.say],match=d&&/Se dice: ([^,.]+)/.exec(d[4]);
+   if(match)speak(b,match[1].replace(/-/g,"").toLowerCase(),"es",true);
+  }else speak(b,cardText(b.closest(".card")),document.documentElement.lang.startsWith("es")?"es":"en",false);
+ },true);
+ addEventListener("pagehide",stop);
+ const modal=document.getElementById("mfm");
+ if(modal)new MutationObserver(()=>{if(!modal.classList.contains("on")&&active&&modal.contains(active.button))stop()}).observe(modal,{attributes:true,attributeFilter:["class"]});
+})();
+
+
+
+
+
+
+
 /* 💱 en una ficha: abre el convertidor con los precios de esa ficha (en pesos). Si hay varias secciones de precios, solo la primera (la entrada general). */
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-fx]");if(!b)return;e.stopPropagation();var k=b.getAttribute("data-fx"),inf=window.INFO&&INFO[k],li=(document.documentElement.lang||"en").slice(0,2)==="es"?1:0,ps=[],sec=0;if(inf&&inf[li]&&Array.isArray(inf[li][1]))inf[li][1].forEach(function(x){if(typeof x==="string"){if(x.charAt(0)==="#")sec++;return}if(sec>1)return;var m=String(x[1]).replace(/,/g,"").match(/(\d+(?:\.\d+)?)/);if(m)ps.push({l:x[0],v:+m[1]})});window.__fxp=ps.length?ps:null;window.__fxKeep=true;window.cozuOpenTool&&cozuOpenTool("fx")});
-window.cozuReadStop=function(){try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}cozuSayEnd()};
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rd]");if(!b)return;e.stopPropagation();
- if(b===RDB){cozuReadStop();return}
- var lang=L==="en"?"en":"es",txt=cardText(b.closest(".card"));if(!txt)return;
- rdOff();window.cozuMusDuck&&cozuMusDuck(true);clearTimeout(window.__sayT);window.__sayT=setTimeout(cozuSayEnd,2000+txt.length*90);
- var ok=false;
- if(!ok)ok=readBrowser(txt,lang);if(!ok){cozuSayEnd();return}RDB=b;b.classList.add("on")},true);
-/* Pronunciación de palabras mayas: voz en español (México) leyendo el "Se dice" de la ficha */
-window.cozuSayOk=function(){return !!window.speechSynthesis&&typeof SpeechSynthesisUtterance!=="undefined"};/* dentro de la app solo con voz nativa: el WebView de Android no habla */
-window.cozuSayEnd=function(){clearTimeout(window.__sayT);rdOff();window.cozuMusDuck&&cozuMusDuck(false)};
-window.cozuSay=function(txt){rdOff();window.cozuMusDuck&&cozuMusDuck(true);clearTimeout(window.__sayT);window.__sayT=setTimeout(cozuSayEnd,1500+txt.length*130);
 
- try{var ss=window.speechSynthesis;if(!ss)return false;ss.cancel();var u=new SpeechSynthesisUtterance(txt);u.lang="es-MX";u.rate=.8;u.onend=u.onerror=function(){cozuSayEnd()};var v=ss.getVoices().filter(function(x){return /^es[-_]MX/i.test(x.lang)})[0]||ss.getVoices().filter(function(x){return /^es/i.test(x.lang)})[0];if(v)u.voice=v;ss.speak(u);return true}catch(e){cozuSayEnd();return false}};
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-say]");if(!b)return;e.stopPropagation();var d=D[+b.dataset.say],m=d&&/Se dice: ([^,.]+)/.exec(d[4]);if(!m)return;
- var txt=m[1].replace(/-/g,"").toLowerCase();if(!cozuSay(txt))return;b.classList.remove("on");void b.offsetWidth;b.classList.add("on")},true);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 document.addEventListener("click",function(e){
   var t=e.target;if(t.closest)t=t.closest("[data-m],[data-l],[data-c],[data-i],[data-g],[data-cx]")||t;
   var va=e.target.closest&&e.target.closest('.vid a[href="#"]');if(va){e.preventDefault();var sm=va.parentNode.querySelector("small"),o=sm.textContent;sm.textContent=L==="en"?"Coming soon 💜":"Próximamente 💜";setTimeout(function(){sm.textContent=o},1800);return}
@@ -1703,7 +1811,7 @@ var mo=new MutationObserver(sync);
 ids.forEach(function(i){var e=document.getElementById(i);if(e)mo.observe(e,{attributes:true,attributeFilter:["hidden","class"]})});
 sync()})();
 </script>
-<script id="guia-novedades">window.VERSION_APP=Object.freeze({version:"Beta 1.0",compilacion:2,canal:"beta",fecha:"2026-12-16"});
+<script id="guia-novedades">window.VERSION_APP=Object.freeze({version:"Beta 1.0",compilacion:3,canal:"beta",fecha:"2026-12-16"});
 window.GUIA_NOVEDADES={v:VERSION_APP.compilacion,l:VERSION_APP.version,h:[]};</script>
 <!-- Novedades: al abrir una guía nueva, muestra qué cambió (datos en window.GUIA_NOVEDADES) -->
 <style>
@@ -2311,11 +2419,11 @@ var j=pinCard(k),d=D[j],t="";if(d){t=String(es()?d[4]:d[3]).replace(/<[^>]*>/g,"
 c.innerHTML='<b class="mpk">'+(k+1)+'</b><div class="mpt"><b>'+pinName(k)+'</b>'+(t?"<p>"+t+"</p>":"")+(d?'<button type="button" id="mpf">'+L("Ver ficha","See card")+" →</button>":"")+'</div><button type="button" id="mpx" aria-label="'+L("Cerrar","Close")+'">×</button>';
 c.hidden=false;if(fromList){var sv=b.querySelector("svg.isl");sv&&b.scrollTo({top:sv.offsetTop-b.offsetTop-8,behavior:"smooth"})}}
 function pinOff(){var b=$("tpb"),c=$("mpc");if(c)c.hidden=true;[].forEach.call(b.querySelectorAll(".pin.on"),function(g){g.classList.remove("on")})}
-function fichaVer(j){var m=$("mfm");if(!m||!D[j])return;var src=$("c"+j),h;
+function fichaVer(j){var m=$("mfm");if(!m||!D[j])return;var src=$("c"+j),h;window.cozuReadStop();
 if(src){var cl=src.cloneNode(true);cl.removeAttribute("id");[].forEach.call(cl.querySelectorAll("[id]"),function(e){e.removeAttribute("id")});h=cl.outerHTML}
-else{var d=D[j];h='<div class="card"><div class="body"><h2>'+T(d,es()?1:0)+"</h2><p>"+(es()?d[4]:d[3])+"</p></div></div>"}
+else{var d=D[j];h='<div class="card"><div class="body"><div class="voiceRow">'+voiceButton(j,es())+'</div><h2>'+T(d,es()?1:0)+"</h2><p>"+(es()?d[4]:d[3])+"</p></div></div>"}
 $("mft").textContent=T(D[j],es()?1:0);$("mfx").setAttribute("aria-label",L("Cerrar","Close"));$("mfb").innerHTML=h;$("mfb").scrollTop=0;m.classList.add("on")}
-(function(){var m=$("mfm");if(!m)return;function x(){m.classList.remove("on")}$("mfx").onclick=x;m.addEventListener("click",function(e){if(e.target===m)x()})})();
+(function(){var m=$("mfm");if(!m)return;function x(){window.cozuReadStop();m.classList.remove("on")}$("mfx").onclick=x;m.addEventListener("click",function(e){if(e.target===m)x()})})();
 function mapAfter(){gpsBind();$("tpb").onclick=function(e){var t=e.target;if(t.id==="gpsb")return;
 if(t.id==="mpx"){pinOff();return}
 if(t.id==="mpf"){var on=$("tpb").querySelector(".pins .pin.on");if(on)fichaVer(pinCard(+on.dataset.k));return}
@@ -2757,6 +2865,20 @@ if(window.MutationObserver)new MutationObserver(later).observe(ls,{childList:tru
  .homeRight #homeActions{gap:6px;margin-bottom:10px}
  .homeRight .crow{margin-top:0}
 }
+</style>
+<style>
+.card .voiceRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;flex-wrap:wrap}
+.voiceRow .tag{min-width:0;flex:1 1 95px;overflow-wrap:anywhere;line-height:1.3}
+.card .voiceRow .rd{position:static;width:auto;min-width:104px;min-height:44px;height:auto;margin-left:auto;padding:7px 12px;gap:7px;border-radius:22px;border:1.5px solid var(--c);background:#100927;color:#f7f3ff;font:700 14px/1.2 system-ui;box-sizing:border-box}
+.card .voiceRow .rd .i1{width:25px;height:25px;color:var(--c)}
+.card .voiceRow .rd.on,.card .say.on{background:var(--c);color:#11092b;animation:none}
+.card .voiceRow .rd.on .i2{margin:3px}
+.card h2{padding-right:0}
+.card .say{min-height:44px}
+.card .rd:focus-visible,.voiceHelp button:focus-visible{outline:3px solid white;outline-offset:3px}
+.voiceHelp{margin:8px 0 12px;background:#21143e;color:#f8f3ff;border-left:3px solid #ffd84a;padding:10px 12px;border-radius:8px;font:14px/1.45 system-ui}
+.voiceHelp button{min-height:44px;border:1px solid #6fe7dc;color:#98fff8;border-radius:12px;background:#110927;margin:8px 6px 0 0;padding:6px 10px;font:700 14px system-ui;cursor:pointer}
+.voiceHelp textarea{display:block;width:100%;min-height:100px;font-size:16px;margin-top:8px;user-select:text}
 </style>
 </body>
 </html>
